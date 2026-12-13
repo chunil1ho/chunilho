@@ -14515,6 +14515,13 @@ function showWeChatBrowserGuide() {
 
     const isWeChatBrowser = /MicroMessenger/i.test(navigator.userAgent || '');
     guide.style.display = isWeChatBrowser ? 'block' : 'none';
+
+    // Open the site in Chinese only when it is launched inside WeChat.
+    if (isWeChatBrowser && typeof setLanguage === 'function') {
+        const chineseButton = Array.from(document.querySelectorAll('.lang-btn'))
+            .find(button => button.textContent.trim().toUpperCase() === 'CH');
+        setLanguage('zh', chineseButton || null);
+    }
 }
 
 if (document.readyState === 'loading') {
