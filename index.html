@@ -10713,7 +10713,10 @@ function setLanguage(lang, btnEl) {
     updateProductPrices(lang);
     updatePassengerCountOptions(lang);
     updateDateInputLanguage(lang);
-updateCourseDetail();
+
+    // 언어 변경 후 선택된 날짜에 맞춰 이벤트 할인 문구와 코스 가격을 갱신합니다.
+    updateOptions();
+    updateCourseDetail();
 }
 function updateDateInputLanguage(lang) {
     const dateInput = document.getElementById('custDate');
