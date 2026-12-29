@@ -10887,6 +10887,10 @@ showBookingAlert(message);
             seasonNotice.innerText = notices.length > 0 ? notices.join(" / ") : "";
         }
 
+        if (seasonNotice && courseSelect.value.includes('지깅') &&
+            /^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(dateVal)) {
+            seasonNotice.innerText = '1월 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)';
+        }
         updateTimeSelect();
     }
 
@@ -10957,6 +10961,15 @@ console.log('현재 선택 코스:', courseVal);
         updateSummary();
     }
 
+    // 2027년 1월 지깅 체험 한정가: 승선비 50,000원 + 장비대여료 20,000원
+    // 채비 손실 비용 15,000원은 별도이며 결제금액에 포함하지 않습니다.
+    function getCourseUnitPrice(courseValue, reservationDate) {
+        const normalPrice = parseInt(String(courseValue).split('_')[0], 10) || 0;
+        const isJigging = String(courseValue).includes('지깅');
+        const isJanuary2027 = /^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(String(reservationDate || ''));
+        return isJigging && isJanuary2027 ? 70000 : normalPrice;
+    }
+
     function updateSummary() {
         const dateVal = document.getElementById('custDate').value;
         const courseSelect = document.getElementById('courseSelect');
@@ -10974,7 +10987,7 @@ document.getElementById('sumCount').innerText =
     currentLang === 'zh' ? countSelect.value + '人' :
     countSelect.value + '명';
 
-        const coursePrice = parseInt(courseSelect.value.split('_')[0]) || 0;
+        const coursePrice = getCourseUnitPrice(courseSelect.value, dateVal);
         const count = parseInt(countSelect.value) || 1;
         const totalPrice = coursePrice * count;
 
@@ -11030,7 +11043,7 @@ if (!dateVal || !nameVal || !telVal) {
     return;
 }
 
-const coursePrice = parseInt(courseSelect.value.split('_')[0]);
+const coursePrice = getCourseUnitPrice(courseSelect.value, dateVal);
 const courseName =
     courseSelect.selectedOptions[0].innerText.split(' - ')[0];
 
