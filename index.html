@@ -10626,13 +10626,13 @@ function goToBooking(courseValue) {
 
     // 한치 시즌 종료
     if (courseValue.includes('한치') && !isHanchiSeason) {
-        alert('야간 한치 체험낚시는 현재 시즌이 종료되었습니다.');
+        alert((translations[currentLang] || translations.ko).seasonClosedHanchi || translations.ko.seasonClosedHanchi);
         return;
     }
 
     // 갈치 시즌 종료
     if (courseValue.includes('갈치') && !isGalchiSeason) {
-        alert('야간 갈치낚시는 현재 시즌이 종료되었습니다.');
+        alert((translations[currentLang] || translations.ko).seasonClosedGalchi || translations.ko.seasonClosedGalchi);
         return;
     }
 
@@ -10874,7 +10874,7 @@ showBookingAlert(message);
             if (!isGalchiSeason) {
                 optGalchi.disabled = true;
                 optGalchi.style.color = '#cbd5e1';
-                notices.push("야간 갈치낚시: 시즌 종료");
+                notices.push((translations[currentLang] || translations.ko).seasonClosedGalchi || translations.ko.seasonClosedGalchi);
             } else {
                 optGalchi.disabled = false;
                 optGalchi.style.color = '';
@@ -10885,7 +10885,7 @@ showBookingAlert(message);
             if (!isHanchiSeason) {
                 optHanchi.disabled = true;
                 optHanchi.style.color = '#cbd5e1';
-                notices.push("야간 한치 체험낚시: 시즌 종료");
+                notices.push((translations[currentLang] || translations.ko).seasonClosedHanchi || translations.ko.seasonClosedHanchi);
             } else {
                 optHanchi.disabled = false;
                 optHanchi.style.color = '';
@@ -12951,6 +12951,8 @@ personalPrepList: "신분증 · 어두운 복장 · 장갑 · 물 · 개인 음�
             optCourse4: "야간 한치 체험낚시 - 60,000원 (시즌: 6월중순~9월초)",
             optCourse5: "지깅체험 4시간 - 90,000원 (연중)",
             jiggingEventNotice: "12월 30일~1월 31일 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)",
+            seasonClosedGalchi: "야간 갈치낚시는 현재 시즌이 종료되었습니다.",
+            seasonClosedHanchi: "야간 한치 체험낚시는 현재 시즌이 종료되었습니다.",
 courseDetailTitle: "2-1. 코스 상세 안내",
 damageCompensationTitle: "2-2. 파손 보상 안내",            
 jiggingMorning: "오전타임 (06:00~08:00) 구매후 전화or문자or카톡으로 출항시간 확인할것",
@@ -13147,6 +13149,8 @@ featT3Extra: "(Additional cost applies)",
             optCourse4: "Night Squid Experience Fishing - 60,000 KRW (Season: Mid-Jun - Early Sep)",
             optCourse5: "Jigging Fishing Experience 4 Hours - 90,000 KRW (Year-round)",
             jiggingEventNotice: "Limited-time event (Dec 30–Jan 31): Boarding fee 50,000 KRW + equipment rental 20,000 KRW = 70,000 KRW per person. Tackle loss fee of 15,000 KRW is charged separately.",
+            seasonClosedGalchi: "Night cutlassfish fishing is currently out of season.",
+            seasonClosedHanchi: "Night squid experience fishing is currently out of season.",
 courseDetailTitle: "2-1. Course Details",
 courseDetailTime: "Duration",
 courseDetailPrice: "Price",
@@ -13355,6 +13359,8 @@ featT3Extra: "（別途料金がかかります）",
             optCourse4: "夜イカ体験釣り - 60,000ウォン（シーズン：6月中旬〜9月初旬）",
             optCourse5: "ジギング体験 4時間 - 90,000ウォン（通年）",
             jiggingEventNotice: "12月30日～1月31日限定イベント：乗船料50,000ウォン＋釣具レンタル料20,000ウォン＝お一人様70,000ウォン（仕掛けの紛失費用15,000ウォンは別途）",
+            seasonClosedGalchi: "夜のタチウオ釣りは現在シーズン終了中です。",
+            seasonClosedHanchi: "夜のヤリイカ体験釣りは現在シーズン終了中です。",
 courseDetailTitle: "2-1. コース詳細案内",
 courseDetailTime: "利用時間",
 courseDetailPrice: "料金",
@@ -13562,6 +13568,8 @@ featT3Extra: "（需另付费用）",
             optCourse4: "夜间小鱿鱼体验海钓 - 60,000韩元（季节：6月中旬~9月初）",
             optCourse5: "铁板钓鱼体验 4小时 - 90,000韩元（全年）",
             jiggingEventNotice: "12月30日至1月31日限时优惠：乘船费50,000韩元＋钓具租赁费20,000韩元＝每人70,000韩元（钓组损失费用15,000韩元另计）",
+            seasonClosedGalchi: "夜间带鱼钓鱼目前已结束本季运营。",
+            seasonClosedHanchi: "夜间枪乌贼体验钓鱼目前已结束本季运营。",
 courseDetailTitle: "2-1. 课程详细说明",
 courseDetailTime: "使用时间",
 courseDetailPrice: "费用",
