@@ -10832,13 +10832,23 @@ if (
 
 showBookingAlert(message);
     dateElement.focus();
-    return;ㅋ
+    return;
 }
         const courseSelect = document.getElementById('courseSelect');
         const seasonNotice = document.getElementById('seasonNotice');
         const optGalchi = document.getElementById('optGalchi');
         const optHanchi = document.getElementById('optHanchi');
         const optJigging = document.getElementById('optJigging');
+        const isJanuaryJiggingEvent =
+            /^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(dateVal) &&
+            courseSelect.value.includes('지깅');
+
+        if (optJigging) {
+            optJigging.innerText = optJigging.innerText.replace(
+                /90,000/g,
+                isJanuaryJiggingEvent ? '70,000' : '90,000'
+            );
+        }
 
         if (!dateVal) {
             if(seasonNotice) seasonNotice.innerText = '';
