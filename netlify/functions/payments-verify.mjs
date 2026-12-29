@@ -630,6 +630,32 @@ console.log(
     }
 
 
+    // 지깅 체험은 서버에서 예약일 기준 금액을 다시 산정합니다.
+    // 2026년 12월 30일~2027년 1월 31일: 승선비 50,000원 + 장비대여료 20,000원 = 1인 70,000원
+    // 그 외 기간: 기존 정상가 1인 90,000원
+    if (String(data.course).includes("지깅")) {
+      const reservationDate = String(data.date);
+      if (!/^2027-\d{2}-\d{2}$/.test(reservationDate)) {
+        throw new Error("지깅 예약 날짜 형식이 올바르지 않습니다.");
+      }
+
+      const isJiggingEventPeriod =
+        /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(reservationDate);
+      const unitPrice = isJiggingEventPeriod ? 70000 : 90000;
+      const passengerCount = Number(data.count);
+
+      if (!Number.isInteger(passengerCount) || passengerCount < 1 || passengerCount > 8) {
+        throw new Error("지깅 예약 인원은 1~8명이어야 합니다.");
+      }
+
+      const serverExpectedAmount = unitPrice * passengerCount;
+      if (Number(data.expectedAmount) !== serverExpectedAmount) {
+        throw new Error(
+          `지깅 예약 금액이 올바르지 않습니다. 예약일 기준 결제금액은 ${serverExpectedAmount.toLocaleString("ko-KR")}원입니다.`
+        );
+      }
+    }
+
     if (
       Number(payment.amount) !==
       Number(data.expectedAmount)

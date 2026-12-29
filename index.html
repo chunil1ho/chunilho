@@ -4976,9 +4976,61 @@ color: #087a3e;
         background: rgba(113, 63, 18, 0.08);
     }
 
-    </style>
+    
+.jigging-popup-languages{display:flex;justify-content:center;gap:8px;margin:0 0 16px}
+.jigging-popup-languages .lang-btn{min-width:43px;padding:7px 11px;border:1px solid #d7dfeb;border-radius:20px;background:#f5f7fa;color:#526174;font-size:11px;font-weight:800;cursor:pointer}
+.jigging-popup-languages .lang-btn.active{border-color:#0f2c59;background:#0f2c59;color:#fff}
+/* New Year jigging event popup */
+.jigging-event-backdrop{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,18,38,.68);backdrop-filter:blur(7px)}
+.jigging-event-backdrop.is-visible{display:flex}
+.jigging-event-popup{position:relative;width:min(540px,100%);overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 28px 80px rgba(0,0,0,.32);animation:jiggingPopupIn .35s ease-out}
+@keyframes jiggingPopupIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.jigging-event-visual{position:relative;min-height:220px;padding:34px 28px 28px;color:#fff;background:linear-gradient(135deg,rgba(4,24,55,.25),rgba(4,24,55,.88)),url('image/pic6.jpg') center/cover}
+.jigging-event-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.jigging-event-kicker{display:inline-block;padding:7px 12px;border:1px solid rgba(255,255,255,.55);border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1.4px}
+.jigging-event-visual h2{margin:18px 0 8px;color:#fff;font-size:clamp(27px,6vw,38px);font-weight:900;line-height:1.18}
+.jigging-event-visual p{margin:0;color:rgba(255,255,255,.9);font-size:14px;font-weight:600}
+.jigging-event-content{padding:24px 28px 26px;text-align:center}
+.jigging-event-date{color:#53647b;font-size:13px;font-weight:800;letter-spacing:.4px}
+.jigging-event-price{margin:8px 0 4px;color:#e65d32;font-size:42px;font-weight:900;line-height:1.15}
+.jigging-event-price small{font-size:17px}
+.jigging-event-detail{margin:12px 0 0;color:#526174;font-size:13px;line-height:1.8}
+.jigging-event-note{margin:14px 0 20px;padding:10px 12px;border-radius:10px;background:#f2f6fb;color:#526174;font-size:12px;line-height:1.5}
+.jigging-event-actions{display:flex;gap:10px}
+.jigging-event-book,.jigging-event-later{flex:1;min-height:46px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
+.jigging-event-book{background:#0f2c59;color:#fff}
+.jigging-event-later{background:#eef2f7;color:#526174}
+@media(max-width:480px){.jigging-event-popup{border-radius:19px}.jigging-event-visual{min-height:190px;padding:28px 22px 22px}.jigging-event-content{padding:20px 20px 22px}.jigging-event-price{font-size:37px}.jigging-event-actions{flex-direction:column}}
+</style>
 </head>
 <body id="mainBody">
+<div id="jiggingEventBackdrop" class="jigging-event-backdrop" role="dialog" aria-modal="true" aria-labelledby="jiggingEventTitle">
+  <div class="jigging-event-popup">
+    <div class="jigging-event-visual">
+      <button type="button" class="jigging-event-close" onclick="closeJiggingEventPopup()" aria-label="Close">×</button>
+      <span class="jigging-event-kicker">2027 NEW YEAR SPECIAL</span>
+      <h2 id="jiggingEventTitle" data-i18n="jiggingPopupTitle">새해 바다에서 만나는<br>짜릿한 지깅 체험</h2>
+      <p data-i18n="jiggingPopupSubtitle">부시리 · 잿방어 지깅 체험 4시간</p>
+    </div>
+    <div class="jigging-event-content">
+      <div class="jigging-popup-languages" aria-label="Select language">
+        <button type="button" class="lang-btn active" onclick="setLanguage('ko', this)">KO</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('ja', this)">JA</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('zh', this)">中文</button>
+      </div>
+      <div class="jigging-event-date" data-i18n="jiggingPopupDate">EVENT · 2026.12.30 — 2027.01.31</div>
+      <div class="jigging-event-price">70,000<small data-i18n="jiggingPopupPerPerson">원 / 1인</small></div>
+      <div class="jigging-event-detail" data-i18n="jiggingPopupBreakdown">승선비 50,000원 + 장비 대여료 20,000원</div>
+      <div class="jigging-event-note" data-i18n="jiggingPopupNote">채비 손실 비용 15,000원 별도 · 2027년 2월 1일부터 정상가 90,000원</div>
+      <div class="jigging-event-actions">
+        <button type="button" class="jigging-event-book" onclick="closeJiggingEventPopup(); switchCategory('cat-booking', document.querySelectorAll('.nav-btn')[2]);" data-i18n="jiggingPopupBook">이벤트 예약하기</button>
+        <button type="button" class="jigging-event-later" onclick="closeJiggingEventPopup()" data-i18n="jiggingPopupLater">나중에 보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <div id="wechat-browser-guide" class="wechat-browser-guide" role="alert" aria-live="polite">
     <button type="button" class="wechat-browser-guide-close"
@@ -10626,13 +10678,13 @@ function goToBooking(courseValue) {
 
     // 한치 시즌 종료
     if (courseValue.includes('한치') && !isHanchiSeason) {
-        alert('야간 한치 체험낚시는 현재 시즌이 종료되었습니다.');
+        alert((translations[currentLang] || translations.ko).seasonClosedHanchi || translations.ko.seasonClosedHanchi);
         return;
     }
 
     // 갈치 시즌 종료
     if (courseValue.includes('갈치') && !isGalchiSeason) {
-        alert('야간 갈치낚시는 현재 시즌이 종료되었습니다.');
+        alert((translations[currentLang] || translations.ko).seasonClosedGalchi || translations.ko.seasonClosedGalchi);
         return;
     }
 
@@ -10713,7 +10765,10 @@ function setLanguage(lang, btnEl) {
     updateProductPrices(lang);
     updatePassengerCountOptions(lang);
     updateDateInputLanguage(lang);
-updateCourseDetail();
+
+    // 언어 변경 후 선택된 날짜에 맞춰 이벤트 할인 문구와 코스 가격을 갱신합니다.
+    updateOptions();
+    updateCourseDetail();
 }
 function updateDateInputLanguage(lang) {
     const dateInput = document.getElementById('custDate');
@@ -10817,9 +10872,11 @@ reservationMaxDate.setMonth(reservationMaxDate.getMonth() + 3);
 const selectedReservationDate = new Date(dateVal + 'T00:00:00');
 
 if (
-    !dateVal ||
-    selectedReservationDate < reservationToday ||
-    selectedReservationDate > reservationMaxDate
+    dateVal &&
+    (
+        selectedReservationDate < reservationToday ||
+        selectedReservationDate > reservationMaxDate
+    )
 ) {
    const message =
     currentLang === 'en'
@@ -10832,13 +10889,23 @@ if (
 
 showBookingAlert(message);
     dateElement.focus();
-    return;ㅋ
+    return;
 }
         const courseSelect = document.getElementById('courseSelect');
         const seasonNotice = document.getElementById('seasonNotice');
         const optGalchi = document.getElementById('optGalchi');
         const optHanchi = document.getElementById('optHanchi');
         const optJigging = document.getElementById('optJigging');
+        const isJanuaryJiggingEvent =
+            /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal) &&
+            courseSelect.value.includes('지깅');
+
+        if (optJigging) {
+            optJigging.innerText = optJigging.innerText.replace(
+                /(?:70,000|90,000)/g,
+                isJanuaryJiggingEvent ? '70,000' : '90,000'
+            );
+        }
 
         if (!dateVal) {
             if(seasonNotice) seasonNotice.innerText = '';
@@ -10861,7 +10928,7 @@ showBookingAlert(message);
             if (!isGalchiSeason) {
                 optGalchi.disabled = true;
                 optGalchi.style.color = '#cbd5e1';
-                notices.push("야간 갈치낚시: 시즌 종료");
+                notices.push((translations[currentLang] || translations.ko).seasonClosedGalchi || translations.ko.seasonClosedGalchi);
             } else {
                 optGalchi.disabled = false;
                 optGalchi.style.color = '';
@@ -10872,7 +10939,7 @@ showBookingAlert(message);
             if (!isHanchiSeason) {
                 optHanchi.disabled = true;
                 optHanchi.style.color = '#cbd5e1';
-                notices.push("야간 한치 체험낚시: 시즌 종료");
+                notices.push((translations[currentLang] || translations.ko).seasonClosedHanchi || translations.ko.seasonClosedHanchi);
             } else {
                 optHanchi.disabled = false;
                 optHanchi.style.color = '';
@@ -10887,6 +10954,11 @@ showBookingAlert(message);
             seasonNotice.innerText = notices.length > 0 ? notices.join(" / ") : "";
         }
 
+        if (seasonNotice && courseSelect.value.includes('지깅') &&
+            /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal)) {
+            const t = translations[currentLang] || translations.ko;
+            seasonNotice.innerText = t.jiggingEventNotice || translations.ko.jiggingEventNotice;
+        }
         updateTimeSelect();
     }
 
@@ -10957,6 +11029,15 @@ console.log('현재 선택 코스:', courseVal);
         updateSummary();
     }
 
+    // 2026년 12월 30일~2027년 1월 31일 지깅 체험 한정가: 승선비 50,000원 + 장비대여료 20,000원
+    // 채비 손실 비용 15,000원은 별도이며 결제금액에 포함하지 않습니다.
+    function getCourseUnitPrice(courseValue, reservationDate) {
+        const normalPrice = parseInt(String(courseValue).split('_')[0], 10) || 0;
+        const isJigging = String(courseValue).includes('지깅');
+        const isJanuary2027 = /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(String(reservationDate || ''));
+        return isJigging && isJanuary2027 ? 70000 : normalPrice;
+    }
+
     function updateSummary() {
         const dateVal = document.getElementById('custDate').value;
         const courseSelect = document.getElementById('courseSelect');
@@ -10974,7 +11055,7 @@ document.getElementById('sumCount').innerText =
     currentLang === 'zh' ? countSelect.value + '人' :
     countSelect.value + '명';
 
-        const coursePrice = parseInt(courseSelect.value.split('_')[0]) || 0;
+        const coursePrice = getCourseUnitPrice(courseSelect.value, dateVal);
         const count = parseInt(countSelect.value) || 1;
         const totalPrice = coursePrice * count;
 
@@ -11030,7 +11111,7 @@ if (!dateVal || !nameVal || !telVal) {
     return;
 }
 
-const coursePrice = parseInt(courseSelect.value.split('_')[0]);
+const coursePrice = getCourseUnitPrice(courseSelect.value, dateVal);
 const courseName =
     courseSelect.selectedOptions[0].innerText.split(' - ')[0];
 
@@ -12836,9 +12917,19 @@ productHairtailAlt: "갈치낚시",
 productHairtailTitle: "갈치낚시",
 productHairtailDesc: "제주 밤바다의 대표 낚시, 갈치와 고등어를 함께 즐겨보세요.",
 
+jiggingPopupTitle: "새해 바다에서 만나는<br>짜릿한 지깅 체험",
+jiggingPopupSubtitle: "부시리 · 잿방어 지깅 체험 4시간",
+jiggingPopupDate: "EVENT · 2026.12.30 — 2027.01.31",
+jiggingPopupPerPerson: "원 / 1인",
+jiggingPopupBreakdown: "승선비 50,000원 + 장비 대여료 20,000원",
+jiggingPopupNote: "채비 손실 비용 15,000원 별도 · 2027년 2월 1일부터 정상가 90,000원",
+jiggingPopupBook: "이벤트 예약하기",
+jiggingPopupLater: "나중에 보기",
 productJiggingAlt: "지깅낚시",
 productJiggingTitle: "지깅낚시",
 productJiggingDesc: "제주 앞바다에서 즐기는 짜릿한 지깅 체험",
+productJiggingEvent: "🎉 12월 30일~1월 31일 한정 이벤트 · 1인 70,000원 (승선비 50,000원 + 장비대여료 20,000원 / 채비 손실 비용 15,000원 별도)",
+productJiggingRegular: "정상가 90,000원",
 seasonYearRound: "연중",
 seasonHanChi: "6월 중순 ~ 9월 초",
 seasonGalchi: "8월 ~ 11월 중순",
@@ -12923,6 +13014,9 @@ personalPrepList: "신분증 · 어두운 복장 · 장갑 · 물 · 개인 음�
             optCourse3: "야간 갈치낚시 - 90,000원 (시즌: 8월~11월중순)",
             optCourse4: "야간 한치 체험낚시 - 60,000원 (시즌: 6월중순~9월초)",
             optCourse5: "지깅체험 4시간 - 90,000원 (연중)",
+            jiggingEventNotice: "12월 30일~1월 31일 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)",
+            seasonClosedGalchi: "야간 갈치낚시는 현재 시즌이 종료되었습니다.",
+            seasonClosedHanchi: "야간 한치 체험낚시는 현재 시즌이 종료되었습니다.",
 courseDetailTitle: "2-1. 코스 상세 안내",
 damageCompensationTitle: "2-2. 파손 보상 안내",            
 jiggingMorning: "오전타임 (06:00~08:00) 구매후 전화or문자or카톡으로 출항시간 확인할것",
@@ -13031,9 +13125,19 @@ productHairtailAlt: "Hairtail Fishing",
 productHairtailTitle: "Hairtail Fishing",
 productHairtailDesc: "A signature Jeju night fishing experience with hairtail and mackerel.",
 
+jiggingPopupTitle: "Welcome the New Year<br>with an Exciting Jigging Trip",
+jiggingPopupSubtitle: "4-hour Amberjack & Yellowtail Amberjack Jigging Experience",
+jiggingPopupDate: "EVENT · DEC 30, 2026 — JAN 31, 2027",
+jiggingPopupPerPerson: " / person",
+jiggingPopupBreakdown: "Boarding: KRW 50,000 + Gear rental: KRW 20,000",
+jiggingPopupNote: "Tackle loss fee: KRW 15,000 extra · Regular price KRW 90,000 from Feb 1, 2027",
+jiggingPopupBook: "Book the Event",
+jiggingPopupLater: "Maybe Later",
 productJiggingAlt: "Jigging Fishing",
 productJiggingTitle: "Jigging Fishing",
 productJiggingDesc: "Enjoy an exciting jigging experience in the waters of Jeju.",
+productJiggingEvent: "🎉 Limited-time offer: Dec 30–Jan 31 · KRW 70,000 per person (Boarding 50,000 + Equipment rental 20,000 / Tackle loss fee 15,000 extra)",
+productJiggingRegular: "Regular price: KRW 90,000",
 seasonYearRound: "Year-round",
 seasonHanChi: "Mid-June ~ Early September",
 seasonGalchi: "August ~ Mid-November",
@@ -13118,6 +13222,9 @@ featT3Extra: "(Additional cost applies)",
             optCourse3: "Night Cutlassfish Fishing - 90,000 KRW (Season: Aug - Mid-Nov)",
             optCourse4: "Night Squid Experience Fishing - 60,000 KRW (Season: Mid-Jun - Early Sep)",
             optCourse5: "Jigging Fishing Experience 4 Hours - 90,000 KRW (Year-round)",
+            jiggingEventNotice: "Limited-time event (Dec 30–Jan 31): Boarding fee 50,000 KRW + equipment rental 20,000 KRW = 70,000 KRW per person. Tackle loss fee of 15,000 KRW is charged separately.",
+            seasonClosedGalchi: "Night cutlassfish fishing is currently out of season.",
+            seasonClosedHanchi: "Night squid experience fishing is currently out of season.",
 courseDetailTitle: "2-1. Course Details",
 courseDetailTime: "Duration",
 courseDetailPrice: "Price",
@@ -13238,9 +13345,19 @@ productHairtailAlt: "タチウオ釣り",
 productHairtailTitle: "タチウオ釣り",
 productHairtailDesc: "済州の代表的な夜釣り。タチウオとサバ釣りを一緒に楽しめます。",
 
+jiggingPopupTitle: "新年の海で楽しむ<br>爽快ジギング体験",
+jiggingPopupSubtitle: "ヒラマサ・カンパチのジギング体験（4時間）",
+jiggingPopupDate: "EVENT · 2026年12月30日 — 2027年1月31日",
+jiggingPopupPerPerson: "／1名",
+jiggingPopupBreakdown: "乗船料 50,000ウォン + 釣具レンタル料 20,000ウォン",
+jiggingPopupNote: "仕掛け紛失時 15,000ウォン別途 · 2027年2月1日から通常料金 90,000ウォン",
+jiggingPopupBook: "イベントを予約する",
+jiggingPopupLater: "あとで見る",
 productJiggingAlt: "ジギング釣り",
 productJiggingTitle: "ジギング釣り",
 productJiggingDesc: "済州沖で楽しむスリル満点のジギング体験",
+productJiggingEvent: "🎉 12月30日～1月31日限定イベント・お一人様70,000ウォン（乗船料50,000ウォン＋釣具レンタル料20,000ウォン／仕掛け紛失費用15,000ウォン別途）",
+productJiggingRegular: "通常料金：90,000ウォン",
 seasonYearRound: "通年",
 seasonHanChi: "6月中旬 ～ 9月上旬",
 seasonGalchi: "8月 ～ 11月中旬",
@@ -13325,6 +13442,9 @@ featT3Extra: "（別途料金がかかります）",
             optCourse3: "夜タチウオ釣り - 90,000ウォン（シーズン：8月〜11月中旬）",
             optCourse4: "夜イカ体験釣り - 60,000ウォン（シーズン：6月中旬〜9月初旬）",
             optCourse5: "ジギング体験 4時間 - 90,000ウォン（通年）",
+            jiggingEventNotice: "12月30日～1月31日限定イベント：乗船料50,000ウォン＋釣具レンタル料20,000ウォン＝お一人様70,000ウォン（仕掛けの紛失費用15,000ウォンは別途）",
+            seasonClosedGalchi: "夜のタチウオ釣りは現在シーズン終了中です。",
+            seasonClosedHanchi: "夜のヤリイカ体験釣りは現在シーズン終了中です。",
 courseDetailTitle: "2-1. コース詳細案内",
 courseDetailTime: "利用時間",
 courseDetailPrice: "料金",
@@ -13444,9 +13564,19 @@ productHairtailAlt: "带鱼钓鱼",
 productHairtailTitle: "带鱼钓鱼",
 productHairtailDesc: "济州代表性的夜间钓鱼，同时享受带鱼和鲭鱼钓鱼。",
 
+jiggingPopupTitle: "在新年海风中<br>体验畅快的铁板钓鱼",
+jiggingPopupSubtitle: "4小时海钓体验：鰤鱼 · 勘八",
+jiggingPopupDate: "活动期间 · 2026年12月30日 — 2027年1月31日",
+jiggingPopupPerPerson: "韩元 / 人",
+jiggingPopupBreakdown: "乘船费 50,000韩元 + 钓具租赁费 20,000韩元",
+jiggingPopupNote: "钓组损失费用另收 15,000韩元 · 2027年2月1日起恢复原价 90,000韩元",
+jiggingPopupBook: "立即预约活动",
+jiggingPopupLater: "稍后再看",
 productJiggingAlt: "铁板钓鱼",
 productJiggingTitle: "铁板钓鱼",
 productJiggingDesc: "在济州近海享受刺激的铁板钓鱼体验",
+productJiggingEvent: "🎉 12月30日至1月31日限时优惠 · 每人70,000韩元（乘船费50,000韩元＋钓具租赁费20,000韩元／钓组损失费用15,000韩元另计）",
+productJiggingRegular: "原价：90,000韩元",
 seasonYearRound: "全年",
 seasonHanChi: "6月中旬 ～ 9月初",
 seasonGalchi: "8月 ～ 11月中旬",
@@ -13531,6 +13661,9 @@ featT3Extra: "（需另付费用）",
             optCourse3: "夜间带鱼海钓 - 90,000韩元（季节：8月~11月中旬）",
             optCourse4: "夜间小鱿鱼体验海钓 - 60,000韩元（季节：6月中旬~9月初）",
             optCourse5: "铁板钓鱼体验 4小时 - 90,000韩元（全年）",
+            jiggingEventNotice: "12月30日至1月31日限时优惠：乘船费50,000韩元＋钓具租赁费20,000韩元＝每人70,000韩元（钓组损失费用15,000韩元另计）",
+            seasonClosedGalchi: "夜间带鱼钓鱼目前已结束本季运营。",
+            seasonClosedHanchi: "夜间枪乌贼体验钓鱼目前已结束本季运营。",
 courseDetailTitle: "2-1. 课程详细说明",
 courseDetailTime: "使用时间",
 courseDetailPrice: "费用",
@@ -14532,5 +14665,20 @@ if (document.readyState === 'loading') {
 </script>
 </body>
 </html>
+
+<script>
+function closeJiggingEventPopup() {
+  const popup = document.getElementById('jiggingEventBackdrop');
+  if (popup) popup.classList.remove('is-visible');
+  try { sessionStorage.setItem('chunilhoJiggingPopupClosed', '1'); } catch (e) {}
+}
+function showJiggingEventPopup() {
+  let closed = false;
+  try { closed = sessionStorage.getItem('chunilhoJiggingPopupClosed') === '1'; } catch (e) {}
+  const popup = document.getElementById('jiggingEventBackdrop');
+  if (popup && !closed) popup.classList.add('is-visible');
+}
+document.addEventListener('DOMContentLoaded', showJiggingEventPopup);
+</script>
 </body>
 </html>
