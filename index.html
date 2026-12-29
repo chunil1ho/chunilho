@@ -10843,7 +10843,7 @@ showBookingAlert(message);
         const optHanchi = document.getElementById('optHanchi');
         const optJigging = document.getElementById('optJigging');
         const isJanuaryJiggingEvent =
-            /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal) &&
+            /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal) &&
             courseSelect.value.includes('지깅');
 
         if (optJigging) {
@@ -10901,7 +10901,7 @@ showBookingAlert(message);
         }
 
         if (seasonNotice && courseSelect.value.includes('지깅') &&
-            /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal)) {
+            /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal)) {
             const t = translations[currentLang] || translations.ko;
             seasonNotice.innerText = t.jiggingEventNotice || translations.ko.jiggingEventNotice;
         }
@@ -10980,7 +10980,7 @@ console.log('현재 선택 코스:', courseVal);
     function getCourseUnitPrice(courseValue, reservationDate) {
         const normalPrice = parseInt(String(courseValue).split('_')[0], 10) || 0;
         const isJigging = String(courseValue).includes('지깅');
-        const isJanuary2027 = /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(String(reservationDate || ''));
+        const isJanuary2027 = /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(String(reservationDate || ''));
         return isJigging && isJanuary2027 ? 70000 : normalPrice;
     }
 
