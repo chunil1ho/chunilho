@@ -10845,7 +10845,7 @@ showBookingAlert(message);
 
         if (optJigging) {
             optJigging.innerText = optJigging.innerText.replace(
-                /90,000/g,
+                /(?:70,000|90,000)/g,
                 isJanuaryJiggingEvent ? '70,000' : '90,000'
             );
         }
