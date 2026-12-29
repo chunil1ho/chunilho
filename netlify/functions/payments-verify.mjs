@@ -640,7 +640,7 @@ console.log(
       }
 
       const isJiggingEventPeriod =
-        /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(reservationDate);
+        /^(?:2026-12-(?:30|31)|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(reservationDate);
       const unitPrice = isJiggingEventPeriod ? 70000 : 90000;
       const passengerCount = Number(data.count);
 
