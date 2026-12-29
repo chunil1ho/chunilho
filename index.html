@@ -4976,9 +4976,52 @@ color: #087a3e;
         background: rgba(113, 63, 18, 0.08);
     }
 
-    </style>
+    
+/* New Year jigging event popup */
+.jigging-event-backdrop{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,18,38,.68);backdrop-filter:blur(7px)}
+.jigging-event-backdrop.is-visible{display:flex}
+.jigging-event-popup{position:relative;width:min(540px,100%);overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 28px 80px rgba(0,0,0,.32);animation:jiggingPopupIn .35s ease-out}
+@keyframes jiggingPopupIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.jigging-event-visual{position:relative;min-height:220px;padding:34px 28px 28px;color:#fff;background:linear-gradient(135deg,rgba(4,24,55,.25),rgba(4,24,55,.88)),url('image/pic6.jpg') center/cover}
+.jigging-event-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.jigging-event-kicker{display:inline-block;padding:7px 12px;border:1px solid rgba(255,255,255,.55);border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1.4px}
+.jigging-event-visual h2{margin:18px 0 8px;color:#fff;font-size:clamp(27px,6vw,38px);font-weight:900;line-height:1.18}
+.jigging-event-visual p{margin:0;color:rgba(255,255,255,.9);font-size:14px;font-weight:600}
+.jigging-event-content{padding:24px 28px 26px;text-align:center}
+.jigging-event-date{color:#53647b;font-size:13px;font-weight:800;letter-spacing:.4px}
+.jigging-event-price{margin:8px 0 4px;color:#e65d32;font-size:42px;font-weight:900;line-height:1.15}
+.jigging-event-price small{font-size:17px}
+.jigging-event-detail{margin:12px 0 0;color:#526174;font-size:13px;line-height:1.8}
+.jigging-event-note{margin:14px 0 20px;padding:10px 12px;border-radius:10px;background:#f2f6fb;color:#526174;font-size:12px;line-height:1.5}
+.jigging-event-actions{display:flex;gap:10px}
+.jigging-event-book,.jigging-event-later{flex:1;min-height:46px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
+.jigging-event-book{background:#0f2c59;color:#fff}
+.jigging-event-later{background:#eef2f7;color:#526174}
+@media(max-width:480px){.jigging-event-popup{border-radius:19px}.jigging-event-visual{min-height:190px;padding:28px 22px 22px}.jigging-event-content{padding:20px 20px 22px}.jigging-event-price{font-size:37px}.jigging-event-actions{flex-direction:column}}
+</style>
 </head>
 <body id="mainBody">
+<div id="jiggingEventBackdrop" class="jigging-event-backdrop" role="dialog" aria-modal="true" aria-labelledby="jiggingEventTitle">
+  <div class="jigging-event-popup">
+    <div class="jigging-event-visual">
+      <button type="button" class="jigging-event-close" onclick="closeJiggingEventPopup()" aria-label="닫기">×</button>
+      <span class="jigging-event-kicker">2027 NEW YEAR SPECIAL</span>
+      <h2 id="jiggingEventTitle">새해 바다에서 만나는<br>짜릿한 지깅 체험</h2>
+      <p>부시리 · 잿방어 지깅 체험 4시간</p>
+    </div>
+    <div class="jigging-event-content">
+      <div class="jigging-event-date">EVENT · 2026.12.30 — 2027.01.31</div>
+      <div class="jigging-event-price">70,000<small>원 / 1인</small></div>
+      <div class="jigging-event-detail">승선비 50,000원 + 장비 대여료 20,000원</div>
+      <div class="jigging-event-note">채비 손실 비용 15,000원 별도 · 2027년 2월 1일부터 정상가 90,000원</div>
+      <div class="jigging-event-actions">
+        <button type="button" class="jigging-event-book" onclick="closeJiggingEventPopup(); switchCategory('cat-booking', document.querySelectorAll('.nav-btn')[2]);">이벤트 예약하기</button>
+        <button type="button" class="jigging-event-later" onclick="closeJiggingEventPopup()">나중에 보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <div id="wechat-browser-guide" class="wechat-browser-guide" role="alert" aria-live="polite">
     <button type="button" class="wechat-browser-guide-close"
@@ -14581,5 +14624,20 @@ if (document.readyState === 'loading') {
 </script>
 </body>
 </html>
+
+<script>
+function closeJiggingEventPopup() {
+  const popup = document.getElementById('jiggingEventBackdrop');
+  if (popup) popup.classList.remove('is-visible');
+  try { sessionStorage.setItem('chunilhoJiggingPopupClosed', '1'); } catch (e) {}
+}
+function showJiggingEventPopup() {
+  let closed = false;
+  try { closed = sessionStorage.getItem('chunilhoJiggingPopupClosed') === '1'; } catch (e) {}
+  const popup = document.getElementById('jiggingEventBackdrop');
+  if (popup && !closed) popup.classList.add('is-visible');
+}
+document.addEventListener('DOMContentLoaded', showJiggingEventPopup);
+</script>
 </body>
 </html>
