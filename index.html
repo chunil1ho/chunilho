@@ -4977,6 +4977,9 @@ color: #087a3e;
     }
 
     
+.jigging-popup-languages{display:flex;justify-content:center;gap:8px;margin:0 0 16px}
+.jigging-popup-languages .lang-btn{min-width:43px;padding:7px 11px;border:1px solid #d7dfeb;border-radius:20px;background:#f5f7fa;color:#526174;font-size:11px;font-weight:800;cursor:pointer}
+.jigging-popup-languages .lang-btn.active{border-color:#0f2c59;background:#0f2c59;color:#fff}
 /* New Year jigging event popup */
 .jigging-event-backdrop{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,18,38,.68);backdrop-filter:blur(7px)}
 .jigging-event-backdrop.is-visible{display:flex}
@@ -5010,6 +5013,12 @@ color: #087a3e;
       <p data-i18n="jiggingPopupSubtitle">부시리 · 잿방어 지깅 체험 4시간</p>
     </div>
     <div class="jigging-event-content">
+      <div class="jigging-popup-languages" aria-label="Select language">
+        <button type="button" class="lang-btn active" onclick="setLanguage('ko', this)">KO</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('ja', this)">JA</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('zh', this)">中文</button>
+      </div>
       <div class="jigging-event-date" data-i18n="jiggingPopupDate">EVENT · 2026.12.30 — 2027.01.31</div>
       <div class="jigging-event-price">70,000<small data-i18n="jiggingPopupPerPerson">원 / 1인</small></div>
       <div class="jigging-event-detail" data-i18n="jiggingPopupBreakdown">승선비 50,000원 + 장비 대여료 20,000원</div>
