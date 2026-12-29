@@ -5004,19 +5004,19 @@ color: #087a3e;
 <div id="jiggingEventBackdrop" class="jigging-event-backdrop" role="dialog" aria-modal="true" aria-labelledby="jiggingEventTitle">
   <div class="jigging-event-popup">
     <div class="jigging-event-visual">
-      <button type="button" class="jigging-event-close" onclick="closeJiggingEventPopup()" aria-label="닫기">×</button>
+      <button type="button" class="jigging-event-close" onclick="closeJiggingEventPopup()" aria-label="Close">×</button>
       <span class="jigging-event-kicker">2027 NEW YEAR SPECIAL</span>
-      <h2 id="jiggingEventTitle">새해 바다에서 만나는<br>짜릿한 지깅 체험</h2>
-      <p>부시리 · 잿방어 지깅 체험 4시간</p>
+      <h2 id="jiggingEventTitle" data-i18n="jiggingPopupTitle">새해 바다에서 만나는<br>짜릿한 지깅 체험</h2>
+      <p data-i18n="jiggingPopupSubtitle">부시리 · 잿방어 지깅 체험 4시간</p>
     </div>
     <div class="jigging-event-content">
-      <div class="jigging-event-date">EVENT · 2026.12.30 — 2027.01.31</div>
-      <div class="jigging-event-price">70,000<small>원 / 1인</small></div>
-      <div class="jigging-event-detail">승선비 50,000원 + 장비 대여료 20,000원</div>
-      <div class="jigging-event-note">채비 손실 비용 15,000원 별도 · 2027년 2월 1일부터 정상가 90,000원</div>
+      <div class="jigging-event-date" data-i18n="jiggingPopupDate">EVENT · 2026.12.30 — 2027.01.31</div>
+      <div class="jigging-event-price">70,000<small data-i18n="jiggingPopupPerPerson">원 / 1인</small></div>
+      <div class="jigging-event-detail" data-i18n="jiggingPopupBreakdown">승선비 50,000원 + 장비 대여료 20,000원</div>
+      <div class="jigging-event-note" data-i18n="jiggingPopupNote">채비 손실 비용 15,000원 별도 · 2027년 2월 1일부터 정상가 90,000원</div>
       <div class="jigging-event-actions">
-        <button type="button" class="jigging-event-book" onclick="closeJiggingEventPopup(); switchCategory('cat-booking', document.querySelectorAll('.nav-btn')[2]);">이벤트 예약하기</button>
-        <button type="button" class="jigging-event-later" onclick="closeJiggingEventPopup()">나중에 보기</button>
+        <button type="button" class="jigging-event-book" onclick="closeJiggingEventPopup(); switchCategory('cat-booking', document.querySelectorAll('.nav-btn')[2]);" data-i18n="jiggingPopupBook">이벤트 예약하기</button>
+        <button type="button" class="jigging-event-later" onclick="closeJiggingEventPopup()" data-i18n="jiggingPopupLater">나중에 보기</button>
       </div>
     </div>
   </div>
@@ -12908,6 +12908,14 @@ productHairtailAlt: "갈치낚시",
 productHairtailTitle: "갈치낚시",
 productHairtailDesc: "제주 밤바다의 대표 낚시, 갈치와 고등어를 함께 즐겨보세요.",
 
+jiggingPopupTitle: "새해 바다에서 만나는<br>짜릿한 지깅 체험",
+jiggingPopupSubtitle: "부시리 · 잿방어 지깅 체험 4시간",
+jiggingPopupDate: "EVENT · 2026.12.30 — 2027.01.31",
+jiggingPopupPerPerson: "원 / 1인",
+jiggingPopupBreakdown: "승선비 50,000원 + 장비 대여료 20,000원",
+jiggingPopupNote: "채비 손실 비용 15,000원 별도 · 2027년 2월 1일부터 정상가 90,000원",
+jiggingPopupBook: "이벤트 예약하기",
+jiggingPopupLater: "나중에 보기",
 productJiggingAlt: "지깅낚시",
 productJiggingTitle: "지깅낚시",
 productJiggingDesc: "제주 앞바다에서 즐기는 짜릿한 지깅 체험",
@@ -13108,6 +13116,14 @@ productHairtailAlt: "Hairtail Fishing",
 productHairtailTitle: "Hairtail Fishing",
 productHairtailDesc: "A signature Jeju night fishing experience with hairtail and mackerel.",
 
+jiggingPopupTitle: "Welcome the New Year<br>with an Exciting Jigging Trip",
+jiggingPopupSubtitle: "4-hour Amberjack & Yellowtail Amberjack Jigging Experience",
+jiggingPopupDate: "EVENT · DEC 30, 2026 — JAN 31, 2027",
+jiggingPopupPerPerson: " / person",
+jiggingPopupBreakdown: "Boarding: KRW 50,000 + Gear rental: KRW 20,000",
+jiggingPopupNote: "Tackle loss fee: KRW 15,000 extra · Regular price KRW 90,000 from Feb 1, 2027",
+jiggingPopupBook: "Book the Event",
+jiggingPopupLater: "Maybe Later",
 productJiggingAlt: "Jigging Fishing",
 productJiggingTitle: "Jigging Fishing",
 productJiggingDesc: "Enjoy an exciting jigging experience in the waters of Jeju.",
@@ -13320,6 +13336,14 @@ productHairtailAlt: "タチウオ釣り",
 productHairtailTitle: "タチウオ釣り",
 productHairtailDesc: "済州の代表的な夜釣り。タチウオとサバ釣りを一緒に楽しめます。",
 
+jiggingPopupTitle: "新年の海で楽しむ<br>爽快ジギング体験",
+jiggingPopupSubtitle: "ヒラマサ・カンパチのジギング体験（4時間）",
+jiggingPopupDate: "EVENT · 2026年12月30日 — 2027年1月31日",
+jiggingPopupPerPerson: "／1名",
+jiggingPopupBreakdown: "乗船料 50,000ウォン + 釣具レンタル料 20,000ウォン",
+jiggingPopupNote: "仕掛け紛失時 15,000ウォン別途 · 2027年2月1日から通常料金 90,000ウォン",
+jiggingPopupBook: "イベントを予約する",
+jiggingPopupLater: "あとで見る",
 productJiggingAlt: "ジギング釣り",
 productJiggingTitle: "ジギング釣り",
 productJiggingDesc: "済州沖で楽しむスリル満点のジギング体験",
@@ -13531,6 +13555,14 @@ productHairtailAlt: "带鱼钓鱼",
 productHairtailTitle: "带鱼钓鱼",
 productHairtailDesc: "济州代表性的夜间钓鱼，同时享受带鱼和鲭鱼钓鱼。",
 
+jiggingPopupTitle: "在新年海风中<br>体验畅快的铁板钓鱼",
+jiggingPopupSubtitle: "4小时海钓体验：鰤鱼 · 勘八",
+jiggingPopupDate: "活动期间 · 2026年12月30日 — 2027年1月31日",
+jiggingPopupPerPerson: "韩元 / 人",
+jiggingPopupBreakdown: "乘船费 50,000韩元 + 钓具租赁费 20,000韩元",
+jiggingPopupNote: "钓组损失费用另收 15,000韩元 · 2027年2月1日起恢复原价 90,000韩元",
+jiggingPopupBook: "立即预约活动",
+jiggingPopupLater: "稍后再看",
 productJiggingAlt: "铁板钓鱼",
 productJiggingTitle: "铁板钓鱼",
 productJiggingDesc: "在济州近海享受刺激的铁板钓鱼体验",
