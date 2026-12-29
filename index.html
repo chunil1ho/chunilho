@@ -10899,7 +10899,8 @@ showBookingAlert(message);
 
         if (seasonNotice && courseSelect.value.includes('지깅') &&
             /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal)) {
-            seasonNotice.innerText = '12월 30일~1월 31일 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)';
+            const t = translations[currentLang] || translations.ko;
+            seasonNotice.innerText = t.jiggingEventNotice || translations.ko.jiggingEventNotice;
         }
         updateTimeSelect();
     }
@@ -12946,6 +12947,7 @@ personalPrepList: "신분증 · 어두운 복장 · 장갑 · 물 · 개인 음�
             optCourse3: "야간 갈치낚시 - 90,000원 (시즌: 8월~11월중순)",
             optCourse4: "야간 한치 체험낚시 - 60,000원 (시즌: 6월중순~9월초)",
             optCourse5: "지깅체험 4시간 - 90,000원 (연중)",
+            jiggingEventNotice: "12월 30일~1월 31일 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)",
 courseDetailTitle: "2-1. 코스 상세 안내",
 damageCompensationTitle: "2-2. 파손 보상 안내",            
 jiggingMorning: "오전타임 (06:00~08:00) 구매후 전화or문자or카톡으로 출항시간 확인할것",
@@ -13141,6 +13143,7 @@ featT3Extra: "(Additional cost applies)",
             optCourse3: "Night Cutlassfish Fishing - 90,000 KRW (Season: Aug - Mid-Nov)",
             optCourse4: "Night Squid Experience Fishing - 60,000 KRW (Season: Mid-Jun - Early Sep)",
             optCourse5: "Jigging Fishing Experience 4 Hours - 90,000 KRW (Year-round)",
+            jiggingEventNotice: "Limited-time event (Dec 30–Jan 31): Boarding fee 50,000 KRW + equipment rental 20,000 KRW = 70,000 KRW per person. Tackle loss fee of 15,000 KRW is charged separately.",
 courseDetailTitle: "2-1. Course Details",
 courseDetailTime: "Duration",
 courseDetailPrice: "Price",
@@ -13348,6 +13351,7 @@ featT3Extra: "（別途料金がかかります）",
             optCourse3: "夜タチウオ釣り - 90,000ウォン（シーズン：8月〜11月中旬）",
             optCourse4: "夜イカ体験釣り - 60,000ウォン（シーズン：6月中旬〜9月初旬）",
             optCourse5: "ジギング体験 4時間 - 90,000ウォン（通年）",
+            jiggingEventNotice: "12月30日～1月31日限定イベント：乗船料50,000ウォン＋釣具レンタル料20,000ウォン＝お一人様70,000ウォン（仕掛けの紛失費用15,000ウォンは別途）",
 courseDetailTitle: "2-1. コース詳細案内",
 courseDetailTime: "利用時間",
 courseDetailPrice: "料金",
@@ -13554,6 +13558,7 @@ featT3Extra: "（需另付费用）",
             optCourse3: "夜间带鱼海钓 - 90,000韩元（季节：8月~11月中旬）",
             optCourse4: "夜间小鱿鱼体验海钓 - 60,000韩元（季节：6月中旬~9月初）",
             optCourse5: "铁板钓鱼体验 4小时 - 90,000韩元（全年）",
+            jiggingEventNotice: "12月30日至1月31日限时优惠：乘船费50,000韩元＋钓具租赁费20,000韩元＝每人70,000韩元（钓组损失费用15,000韩元另计）",
 courseDetailTitle: "2-1. 课程详细说明",
 courseDetailTime: "使用时间",
 courseDetailPrice: "费用",
