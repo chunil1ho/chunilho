@@ -10840,7 +10840,7 @@ showBookingAlert(message);
         const optHanchi = document.getElementById('optHanchi');
         const optJigging = document.getElementById('optJigging');
         const isJanuaryJiggingEvent =
-            /^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(dateVal) &&
+            /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal) &&
             courseSelect.value.includes('지깅');
 
         if (optJigging) {
@@ -10898,8 +10898,8 @@ showBookingAlert(message);
         }
 
         if (seasonNotice && courseSelect.value.includes('지깅') &&
-            /^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(dateVal)) {
-            seasonNotice.innerText = '1월 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)';
+            /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(dateVal)) {
+            seasonNotice.innerText = '12월 30일~1월 31일 한정 이벤트: 승선비 50,000원 + 장비대여료 20,000원 = 1인 총 70,000원 (채비 손실 비용 15,000원 별도)';
         }
         updateTimeSelect();
     }
@@ -10971,12 +10971,12 @@ console.log('현재 선택 코스:', courseVal);
         updateSummary();
     }
 
-    // 2027년 1월 지깅 체험 한정가: 승선비 50,000원 + 장비대여료 20,000원
+    // 2026년 12월 30일~2027년 1월 31일 지깅 체험 한정가: 승선비 50,000원 + 장비대여료 20,000원
     // 채비 손실 비용 15,000원은 별도이며 결제금액에 포함하지 않습니다.
     function getCourseUnitPrice(courseValue, reservationDate) {
         const normalPrice = parseInt(String(courseValue).split('_')[0], 10) || 0;
         const isJigging = String(courseValue).includes('지깅');
-        const isJanuary2027 = /^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(String(reservationDate || ''));
+        const isJanuary2027 = /^(?:2026-12-30|2027-01-(0[1-9]|[12][0-9]|3[01]))$/.test(String(reservationDate || ''));
         return isJigging && isJanuary2027 ? 70000 : normalPrice;
     }
 
