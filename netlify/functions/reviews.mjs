@@ -10,7 +10,7 @@ export async function handler(event) {
       statusCode: 204,
       headers: {
         "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type"
       },
       body: ""
@@ -76,6 +76,36 @@ export async function handler(event) {
     } catch (error) {
       console.error("후기 등록 오류:", error);
       return json(500, { ok: false, message: "후기 등록 중 오류가 발생했습니다." });
+    }
+  }
+
+
+  if (method === "DELETE") {
+    const data = await body(event);
+    const orderNo = String(data.orderNo || "").trim();
+    const tel = normalizeTel(data.tel);
+
+    if (!orderNo || !tel) {
+      return json(400, { ok: false, message: "예약번호와 예약자 전화번호를 입력해 주세요." });
+    }
+
+    try {
+      const booking = await store.get("booking/" + orderNo, { type: "json" });
+      if (!booking || normalizeTel(booking.tel) !== tel) {
+        return json(404, { ok: false, message: "예약정보를 확인할 수 없습니다. 예약번호와 전화번호를 확인해 주세요." });
+      }
+
+      const key = REVIEW_PREFIX + orderNo;
+      const review = await store.get(key, { type: "json" });
+      if (!review) {
+        return json(404, { ok: false, message: "삭제할 후기를 찾을 수 없습니다." });
+      }
+
+      await store.delete(key);
+      return json(200, { ok: true, message: "작성자 확인 후 후기를 삭제했습니다." });
+    } catch (error) {
+      console.error("후기 삭제 오류:", error);
+      return json(500, { ok: false, message: "후기 삭제 중 오류가 발생했습니다." });
     }
   }
 
