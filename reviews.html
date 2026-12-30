@@ -17,12 +17,21 @@ button:disabled{opacity:.55;cursor:wait}.note{font-size:13px;color:#64748b}.mess
 <header class="top"><h1>천일호 이용 후기</h1><div class="sub">함께한 바다에서의 경험을 들려주세요.</div></header>
 <section class="panel">
 <h2>후기 작성</h2>
-<p class="note">관리자가 예약을 ‘이용완료’로 처리한 예약만 작성할 수 있습니다. 예약번호와 예약 시 입력한 전화번호를 확인합니다. 등록된 후기는 별도 승인 없이 바로 공개되며, 작성 후 수정이나 삭제 기능은 제공하지 않습니다.</p>
+<p class="note">관리자가 예약을 ‘이용완료’로 처리한 예약만 작성할 수 있습니다. 예약번호와 예약 시 입력한 전화번호를 확인합니다. 등록 즉시 공개됩니다. 후기를 삭제하려면 아래에서 예약번호와 예약자 전화번호로 본인 확인을 해주세요.</p>
 <form id="reviewForm">
 <label for="orderNo">예약번호</label><input id="orderNo" autocomplete="off" required placeholder="예약번호 입력">
 <label for="tel">예약자 전화번호</label><input id="tel" type="tel" autocomplete="tel" required placeholder="숫자만 입력해도 됩니다.">
 <label for="content">이용 후기</label><textarea id="content" minlength="5" maxlength="1000" required placeholder="천일호에서의 경험을 남겨주세요. (5~1,000자)"></textarea>
 <button id="submitBtn" type="submit">후기 등록하기</button><div id="message" class="message" role="status"></div>
+</form>
+</section>
+<section class="panel">
+<h2>내 후기 삭제</h2>
+<p class="note">후기를 작성한 예약자 본인만 예약번호와 예약 시 입력한 전화번호로 삭제할 수 있습니다. 삭제한 후기는 복구할 수 없습니다.</p>
+<form id="deleteForm">
+<label for="deleteOrderNo">예약번호</label><input id="deleteOrderNo" autocomplete="off" required placeholder="예약번호 입력">
+<label for="deleteTel">예약자 전화번호</label><input id="deleteTel" type="tel" autocomplete="tel" required placeholder="숫자만 입력해도 됩니다.">
+<button id="deleteBtn" type="submit">내 후기 삭제하기</button><div id="deleteMessage" class="message" role="status"></div>
 </form>
 </section>
 <section class="panel"><h2>고객 후기</h2><div id="reviews">후기를 불러오는 중입니다.</div></section>
@@ -55,6 +64,25 @@ form.addEventListener('submit',async event=>{
   message.textContent=data.message;form.reset();await loadReviews();
  }catch(error){message.textContent=error.message;}
  finally{button.disabled=false;}
+});
+document.getElementById('deleteForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!confirm('이 예약으로 작성한 후기를 삭제할까요? 삭제 후에는 복구할 수 없습니다.'))return;
+ const deleteButton=document.getElementById('deleteBtn');
+ const deleteMessage=document.getElementById('deleteMessage');
+ deleteButton.disabled=true;deleteMessage.textContent='삭제 중입니다.';
+ try{
+  const response=await fetch('/api/reviews',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   orderNo:document.getElementById('deleteOrderNo').value.trim(),
+   tel:document.getElementById('deleteTel').value
+  })});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw new Error(data.message||'후기 삭제에 실패했습니다.');
+  deleteMessage.textContent=data.message;
+  document.getElementById('deleteForm').reset();
+  await loadReviews();
+ }catch(error){deleteMessage.textContent=error.message;}
+ finally{deleteButton.disabled=false;}
 });
 loadReviews();
 </script>
