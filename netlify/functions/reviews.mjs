@@ -50,11 +50,10 @@ export async function handler(event) {
     const data = await body(event);
     const orderNo = String(data.orderNo || "").trim();
     const tel = normalizeTel(data.tel);
-    const rating = Number(data.rating);
     const content = String(data.content || "").trim();
 
-    if (!orderNo || !tel || !Number.isInteger(rating) || rating < 1 || rating > 5 || content.length < 5 || content.length > 1000) {
-      return json(400, { ok: false, message: "예약정보, 별점 또는 후기 내용을 확인해 주세요. 후기는 5~1,000자로 작성해 주세요." });
+    if (!orderNo || !tel || content.length < 5 || content.length > 1000) {
+      return json(400, { ok: false, message: "예약정보 또는 후기 내용을 확인해 주세요. 후기는 5~1,000자로 작성해 주세요." });
     }
 
     try {
@@ -80,7 +79,6 @@ export async function handler(event) {
         orderNo,
         name: maskedName,
         course: String(booking.course || ""),
-        rating,
         content,
         status: "pending",
         createdAt: new Date().toISOString()
